@@ -172,6 +172,133 @@ a {
   }
 }
 
+.elevator {
+  --cube-w: min(430px, 80vw);
+  --jamb: 0.55rem;
+  /* Depth is half the visible face width so the box reads as a true cube. */
+  --face-depth: calc((var(--cube-w) - var(--jamb) * 2) / 2);
+  width: var(--cube-w);
+}
+
+.elevator-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: none;
+  background: linear-gradient(180deg, #2b3542 0%, #161d27 55%, #0e141c 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.elevator-jambs {
+  position: relative;
+  padding: var(--jamb);
+  background: linear-gradient(90deg, #1b232e 0%, #38424f 12%, #202834 50%, #38424f 88%, #1b232e 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 26px 60px rgba(2, 6, 12, 0.55);
+}
+
+.elevator-sill {
+  height: 0.75rem;
+  background: linear-gradient(180deg, #4a545f 0%, #232b35 45%, #10161e 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.cube-stage {
+  width: 100%;
+  perspective: 1150px;
+  perspective-origin: 50% 45%;
+}
+
+.cube {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.cube-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background-color: #0d1117;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.cube-face--art-residential {
+  background-image: url("/elevator-residential.png");
+}
+
+.cube-face--art-glass-door {
+  background-image: url("/elevator-glass-door.png");
+}
+
+.cube-face--art-commercial {
+  background-image: url("/elevator-commercial.png");
+}
+
+.cube-face--art-commercial-door {
+  background-image: url("/elevator-commercial-door.png");
+}
+
+.cube-face::before,
+.cube-face::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.05));
+  opacity: 0.5;
+}
+
+.cube-face::before {
+  left: 0;
+}
+
+.cube-face::after {
+  right: 0;
+}
+
+/* Depth is half the stage width so the box reads as a cube from the front. */
+
+.cube-face--front {
+  transform: translateZ(var(--face-depth));
+}
+
+.cube-face--right {
+  transform: rotateY(90deg) translateZ(var(--face-depth));
+}
+
+.cube-face--back {
+  transform: rotateY(180deg) translateZ(var(--face-depth));
+}
+
+.cube-face--left {
+  transform: rotateY(-90deg) translateZ(var(--face-depth));
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .float-bar {
   position: fixed;
   right: 1rem;
