@@ -43,8 +43,10 @@ export const hero = {
   brand: "ELEVA",
   tagline: "Elevators & Automated Parking Systems",
   title: "Elevators, Escalators & Parking Systems | Designed, Built & Maintained In-House",
-  description:
-    "10 years in business. 2000+ elevators and parking spaces installed and managed across Goa and Maharashtra. Engineering, manufacturing, installation, and maintenance kept under one chain.",
+  descriptionLines: [
+    "10 years in business. 2000+ elevators and parking spaces installed and managed across Goa and Maharashtra.",
+    "Engineering, manufacturing, installation, and maintenance kept under one chain.",
+  ],
   primaryCta: "Discuss your project",
   secondaryCta: "Request brochure access",
   note: "If the requirement is still early, that is fine. A short brief on the site, floors served, or parking pressure is enough to start.",
@@ -54,49 +56,6 @@ export const hero = {
     "Service and AMC support after handover",
   ],
 };
-
-export const heroCube = [
-  {
-    key: "residential",
-    kind: "panel",
-    title: "Private Residential",
-    body: "Luxury Home Elevators & Mobility Solutions for Personal Comfort and Design",
-    cta: "Go Residential",
-    href: "#services",
-    art: "cube-face--art-residential",
-    position: "cube-face--front",
-  },
-  {
-    key: "glass-door",
-    kind: "door",
-    title: "Glass door systems",
-    body: "Frameless glass doors for homes where the lift has to sit inside the architecture.",
-    cta: "",
-    href: "#services",
-    art: "cube-face--art-glass-door",
-    position: "cube-face--right",
-  },
-  {
-    key: "commercial",
-    kind: "panel",
-    title: "Commercial Systems",
-    body: "High-Capacity Passenger & Freight Lifts for Integrated Business Environments",
-    cta: "Go Commercial",
-    href: "#services",
-    art: "cube-face--art-commercial",
-    position: "cube-face--back",
-  },
-  {
-    key: "commercial-door",
-    kind: "door",
-    title: "Commercial door systems",
-    body: "Stainless landing doors specified for daily traffic and long service life.",
-    cta: "",
-    href: "#services",
-    art: "cube-face--art-commercial-door",
-    position: "cube-face--left",
-  },
-] as const;
 
 export const services = {
   eyebrow: "What Eleva plans and supports",

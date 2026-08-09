@@ -6,7 +6,7 @@ import { navLinks } from "@/data/content";
 
 const topLinks = [
   { label: "Elevators", href: "#services" },
-  { label: "Parking", href: "#services" },
+  { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];
