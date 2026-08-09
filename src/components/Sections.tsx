@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import { ArrowUpRight, Mail, MessageCircle, Phone, Star } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import { InViewTextFade } from "@/components/TextFade";
 import {
   about,
   audiences,
@@ -24,10 +25,10 @@ export function HeroSupport() {
   return (
     <section className="section !pt-10 !pb-4">
       <Reveal>
-        <p className="muted max-w-3xl text-base md:text-lg">{hero.note}</p>
+        <p className="muted max-w-3xl">{hero.note}</p>
         <ul className="mt-8 grid gap-4 md:grid-cols-3">
           {hero.points.map((point) => (
-            <li key={point} className="border-l-2 border-steel pl-4 text-sm font-medium text-ink md:text-base">
+            <li key={point} className="border-l-2 border-steel pl-4 font-medium text-ink">
               {point}
             </li>
           ))}
@@ -42,13 +43,13 @@ export function Services() {
     <section id="services" className="section">
       <Reveal>
         <p className="eyebrow">{services.eyebrow}</p>
-        <h2 className="display max-w-3xl text-3xl md:text-5xl">{services.title}</h2>
+        <h2 className="display max-w-3xl">{services.title}</h2>
       </Reveal>
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         {services.items.map((item, i) => (
           <Reveal key={item.title} delay={i * 0.06}>
             <article className="h-full border-t border-line pt-6">
-              <h3 className="display text-2xl">{item.title}</h3>
+              <h3 className="display">{item.title}</h3>
               <p className="muted mt-3">{item.body}</p>
             </article>
           </Reveal>
@@ -62,15 +63,15 @@ export function Stats() {
   return (
     <section className="section !pt-2">
       <Reveal>
-        <h2 className="display max-w-3xl text-3xl md:text-4xl">{stats.title}</h2>
+        <h2 className="display max-w-3xl">{stats.title}</h2>
       </Reveal>
       <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {stats.items.map((item, i) => (
           <Reveal key={item.label} delay={i * 0.05}>
             <div>
-              <div className="display text-4xl text-steel md:text-5xl">{item.value}</div>
-              <div className="mt-3 text-base font-semibold">{item.label}</div>
-              <p className="muted mt-2 text-sm">{item.detail}</p>
+              <div className="display text-steel">{item.value}</div>
+              <div className="mt-3 font-semibold">{item.label}</div>
+              <p className="muted mt-2">{item.detail}</p>
             </div>
           </Reveal>
         ))}
@@ -85,12 +86,12 @@ export function About() {
       <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
         <Reveal>
           <p className="eyebrow">{about.eyebrow}</p>
-          <h2 className="display text-3xl md:text-5xl">{about.title}</h2>
+          <h2 className="display">{about.title}</h2>
         </Reveal>
         <Reveal delay={0.08}>
           <div className="space-y-5">
             {about.paragraphs.map((p) => (
-              <p key={p.slice(0, 24)} className="muted text-base md:text-lg">
+              <p key={p.slice(0, 24)} className="muted">
                 {p}
               </p>
             ))}
@@ -100,7 +101,7 @@ export function About() {
 
       <div className="mt-16">
         <Reveal>
-          <h3 className="display text-2xl md:text-3xl">Certifications</h3>
+          <h3 className="display">Certifications</h3>
           <p className="muted mt-2">
             Lift packages planned in line with IS 17900 where applicable.
           </p>
@@ -109,10 +110,10 @@ export function About() {
           {certifications.map((cert, i) => (
             <Reveal key={cert.code} delay={i * 0.05}>
               <div className="panel rounded-2xl p-5">
-                <div className="text-xs font-bold tracking-[0.16em] text-steel uppercase">
+                <div className="font-bold tracking-[0.16em] text-steel uppercase">
                   {cert.code} Certified
                 </div>
-                <div className="mt-3 text-lg font-semibold">{cert.title}</div>
+                <div className="mt-3 font-semibold">{cert.title}</div>
               </div>
             </Reveal>
           ))}
@@ -128,7 +129,7 @@ export function Clients() {
   return (
     <section className="section !pt-2">
       <Reveal>
-        <h2 className="display text-3xl md:text-4xl">Our Clients</h2>
+        <h2 className="display">Our Clients</h2>
         <p className="muted mt-3 max-w-2xl">
           A few client references that reflect the range of residential, hospitality, and
           institutional work Eleva supports.
@@ -141,8 +142,8 @@ export function Clients() {
               key={`${client.name}-${i}`}
               className="panel flex min-w-[200px] flex-col justify-center rounded-2xl px-5 py-4"
             >
-              <div className="text-lg font-semibold">{client.name}</div>
-              {client.note ? <div className="mt-1 text-sm text-ink-soft">{client.note}</div> : null}
+              <div className="font-semibold">{client.name}</div>
+              {client.note ? <div className="mt-1 text-ink-soft">{client.note}</div> : null}
             </div>
           ))}
         </div>
@@ -156,14 +157,14 @@ export function Audiences() {
     <section className="section">
       <Reveal>
         <p className="eyebrow">{audiences.eyebrow}</p>
-        <h2 className="display max-w-3xl text-3xl md:text-5xl">{audiences.title}</h2>
-        <p className="muted mt-4 max-w-3xl text-lg">{audiences.intro}</p>
+        <h2 className="display max-w-3xl">{audiences.title}</h2>
+        <p className="muted mt-4 max-w-3xl">{audiences.intro}</p>
       </Reveal>
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         {audiences.items.map((item, i) => (
           <Reveal key={item.title} delay={i * 0.05}>
             <article className="panel rounded-2xl p-6">
-              <h3 className="display text-xl md:text-2xl">{item.title}</h3>
+              <h3 className="display">{item.title}</h3>
               <p className="muted mt-3">{item.body}</p>
             </article>
           </Reveal>
@@ -178,23 +179,23 @@ export function Projects() {
     <section id="projects" className="section">
       <Reveal>
         <p className="eyebrow">{projects.eyebrow}</p>
-        <h2 className="display max-w-3xl text-3xl md:text-5xl">{projects.title}</h2>
-        <p className="muted mt-4 max-w-3xl text-lg">{projects.intro}</p>
+        <h2 className="display max-w-3xl">{projects.title}</h2>
+        <p className="muted mt-4 max-w-3xl">{projects.intro}</p>
       </Reveal>
       <div className="mt-12 grid gap-6 lg:grid-cols-3">
         {projects.items.map((item, i) => (
           <Reveal key={item.title} delay={i * 0.06}>
             <article className="group flex h-full flex-col border-t border-line pt-6">
-              <div className="text-sm font-medium text-steel">
+              <div className="font-medium text-steel">
                 {item.location}
                 <span className="mx-2 text-ink/25">·</span>
                 {item.category}
               </div>
-              <h3 className="display mt-3 text-2xl">{item.title}</h3>
+              <h3 className="display mt-3">{item.title}</h3>
               <p className="muted mt-3 flex-1">{item.body}</p>
               <a
                 href="#contact"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-steel-deep transition group-hover:gap-3"
+                className="mt-6 inline-flex items-center gap-2 font-semibold text-steel-deep transition group-hover:gap-3"
               >
                 Review project approach
                 <ArrowUpRight size={16} />
@@ -212,8 +213,8 @@ export function ContactOptions() {
     <section className="section">
       <Reveal>
         <p className="eyebrow">{contactOptions.eyebrow}</p>
-        <h2 className="display max-w-3xl text-3xl md:text-5xl">{contactOptions.title}</h2>
-        <p className="muted mt-4 max-w-3xl text-lg">{contactOptions.intro}</p>
+        <h2 className="display max-w-3xl">{contactOptions.title}</h2>
+        <p className="muted mt-4 max-w-3xl">{contactOptions.intro}</p>
       </Reveal>
       <div className="mt-10 grid gap-4 md:grid-cols-3">
         {contactOptions.items.map((item, i) => {
@@ -222,11 +223,11 @@ export function ContactOptions() {
             <Reveal key={item.label} delay={i * 0.05}>
               <a href={item.href} className="panel block rounded-2xl p-6 transition hover:-translate-y-0.5">
                 <Icon className="text-steel" size={22} />
-                <div className="mt-4 text-sm font-semibold tracking-wide text-ink-soft uppercase">
+                <div className="mt-4 font-semibold tracking-wide text-ink-soft uppercase">
                   {item.label}
                 </div>
-                <div className="display mt-2 text-2xl">{item.value}</div>
-                <p className="muted mt-2 text-sm">{item.detail}</p>
+                <div className="display mt-2">{item.value}</div>
+                <p className="muted mt-2">{item.detail}</p>
               </a>
             </Reveal>
           );
@@ -244,7 +245,7 @@ export function HelpfulPaths() {
     <section className="section !pt-2">
       <Reveal>
         <p className="eyebrow">Helpful paths</p>
-        <h2 className="display max-w-3xl text-3xl md:text-4xl">{helpfulPaths.title}</h2>
+        <h2 className="display max-w-3xl">{helpfulPaths.title}</h2>
         <p className="muted mt-4 max-w-3xl">{helpfulPaths.intro}</p>
       </Reveal>
       <div className="mt-8 flex flex-wrap gap-3">
@@ -252,7 +253,7 @@ export function HelpfulPaths() {
           <a
             key={item}
             href="#services"
-            className="rounded-xl border border-line bg-white/70 px-5 py-3 text-sm font-semibold transition hover:border-steel hover:text-steel"
+            className="rounded-xl border border-line bg-white/70 px-5 py-3 font-semibold transition hover:border-steel hover:text-steel"
           >
             {item}
           </a>
@@ -267,8 +268,8 @@ export function Testimonials() {
     <section className="section">
       <Reveal>
         <p className="eyebrow">{testimonials.eyebrow}</p>
-        <h2 className="display max-w-3xl text-3xl md:text-5xl">{testimonials.title}</h2>
-        <p className="muted mt-4 max-w-3xl text-lg">{testimonials.intro}</p>
+        <h2 className="display max-w-3xl">{testimonials.title}</h2>
+        <p className="muted mt-4 max-w-3xl">{testimonials.intro}</p>
       </Reveal>
       <div className="mt-10 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
         <Reveal>
@@ -278,10 +279,10 @@ export function Testimonials() {
                 <Star key={i} size={18} fill="currentColor" />
               ))}
             </div>
-            <div className="mt-3 text-sm font-semibold tracking-wide text-ink-soft uppercase">
+            <div className="mt-3 font-semibold tracking-wide text-ink-soft uppercase">
               Google reviews
             </div>
-            <h3 className="display mt-4 text-3xl">{testimonials.ratingLabel}</h3>
+            <h3 className="display mt-4">{testimonials.ratingLabel}</h3>
             <p className="muted mt-2">{testimonials.ratingNote}</p>
           </div>
         </Reveal>
@@ -289,10 +290,10 @@ export function Testimonials() {
           {testimonials.items.map((item, i) => (
             <Reveal key={item.name} delay={i * 0.05}>
               <blockquote className="border-l-2 border-steel pl-5">
-                <p className="text-base leading-relaxed text-ink md:text-lg">“{item.quote}”</p>
+                <p className="leading-relaxed text-ink">“{item.quote}”</p>
                 <footer className="mt-3">
                   <div className="font-semibold">{item.name}</div>
-                  <div className="text-sm text-ink-soft">{item.role}</div>
+                  <div className="text-ink-soft">{item.role}</div>
                 </footer>
               </blockquote>
             </Reveal>
@@ -308,22 +309,22 @@ export function Insights() {
     <section className="section">
       <Reveal>
         <p className="eyebrow">{insights.eyebrow}</p>
-        <h2 className="display max-w-3xl text-3xl md:text-5xl">{insights.title}</h2>
-        <p className="muted mt-4 max-w-3xl text-lg">{insights.intro}</p>
+        <h2 className="display max-w-3xl">{insights.title}</h2>
+        <p className="muted mt-4 max-w-3xl">{insights.intro}</p>
       </Reveal>
       <div className="mt-12 grid gap-6 lg:grid-cols-3">
         {insights.items.map((item, i) => (
           <Reveal key={item.title} delay={i * 0.05}>
             <article className="flex h-full flex-col border-t border-line pt-6">
-              <div className="text-xs font-bold tracking-[0.14em] text-steel uppercase">
+              <div className="font-bold tracking-[0.14em] text-steel uppercase">
                 {item.category}
               </div>
-              <div className="mt-2 text-sm text-ink-soft">{item.tag}</div>
-              <h3 className="display mt-3 text-2xl">{item.title}</h3>
+              <div className="mt-2 text-ink-soft">{item.tag}</div>
+              <h3 className="display mt-3">{item.title}</h3>
               <p className="muted mt-3 flex-1">{item.body}</p>
               <a
                 href="#contact"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-steel-deep"
+                className="mt-6 inline-flex items-center gap-2 font-semibold text-steel-deep"
               >
                 Read planning note
                 <ArrowUpRight size={16} />
@@ -349,18 +350,18 @@ export function EnquiryForm() {
       <div className="panel overflow-hidden rounded-[2rem]">
         <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
           <div className="bg-steel-deep px-6 py-10 text-white md:px-10">
-            <h2 className="display text-3xl md:text-4xl">Start with a short project brief</h2>
+            <h2 className="display">Start with a short project brief</h2>
             <p className="mt-4 text-white/75">
               Relevant brochure unlocks after submission.
             </p>
-            <ul className="mt-8 space-y-3 text-sm text-white/80">
+            <ul className="mt-8 space-y-3 text-white/80">
               <li>Site, floors served, or parking pressure is enough to start.</li>
               <li>Engineering, manufacturing, installation, and maintenance under one chain.</li>
               <li>Response clarity for AMC and modernization conversations.</li>
             </ul>
           </div>
           <form onSubmit={onSubmit} className="grid gap-4 px-6 py-10 md:px-10">
-            <label className="grid gap-2 text-sm font-medium">
+            <label className="grid gap-2 font-medium">
               Requirement type
               <select
                 name="type"
@@ -378,7 +379,7 @@ export function EnquiryForm() {
               </select>
             </label>
             <div className="grid gap-4 sm:grid-cols-2">
-              <label className="grid gap-2 text-sm font-medium">
+              <label className="grid gap-2 font-medium">
                 Name
                 <input
                   required
@@ -386,7 +387,7 @@ export function EnquiryForm() {
                   className="min-h-12 rounded-xl border border-line bg-white px-3 outline-none focus:border-steel"
                 />
               </label>
-              <label className="grid gap-2 text-sm font-medium">
+              <label className="grid gap-2 font-medium">
                 Phone number
                 <input
                   required
@@ -395,7 +396,7 @@ export function EnquiryForm() {
                 />
               </label>
             </div>
-            <label className="grid gap-2 text-sm font-medium">
+            <label className="grid gap-2 font-medium">
               Email
               <input
                 required
@@ -404,7 +405,7 @@ export function EnquiryForm() {
                 className="min-h-12 rounded-xl border border-line bg-white px-3 outline-none focus:border-steel"
               />
             </label>
-            <label className="grid gap-2 text-sm font-medium">
+            <label className="grid gap-2 font-medium">
               Project brief
               <textarea
                 required
@@ -413,7 +414,7 @@ export function EnquiryForm() {
                 className="rounded-xl border border-line bg-white px-3 py-3 outline-none focus:border-steel"
               />
             </label>
-            <label className="flex items-start gap-3 text-sm text-ink-soft">
+            <label className="flex items-start gap-3 text-ink-soft">
               <input required type="checkbox" className="mt-1" />
               <span>
                 I agree to an Eleva representative contacting me by phone, email, or WhatsApp
@@ -424,7 +425,7 @@ export function EnquiryForm() {
               <button type="submit" className="btn btn-primary">
                 Send project brief
               </button>
-              <div className="text-sm text-ink-soft">
+              <div className="text-ink-soft">
                 <a href="#" className="underline underline-offset-2">
                   Privacy Policy
                 </a>
@@ -435,7 +436,7 @@ export function EnquiryForm() {
               </div>
             </div>
             {submitted ? (
-              <p className="text-sm font-medium text-steel">
+              <p className="font-medium text-steel">
                 Thanks — your brief is ready. An Eleva representative will follow up shortly.
               </p>
             ) : null}
@@ -449,19 +450,15 @@ export function EnquiryForm() {
 export function SiteFooter() {
   return (
     <footer className="relative z-[1] border-t border-line bg-[#101820] text-white">
-      <div className="mx-auto grid w-[min(1180px,calc(100%-2.5rem))] gap-10 py-14 md:grid-cols-[1.2fr_0.8fr_0.8fr]">
+      <InViewTextFade className="mx-auto grid w-[min(1180px,calc(100%-2.5rem))] gap-10 py-14 md:grid-cols-[1.2fr_0.8fr_0.8fr]">
         <div>
-          <div className="display text-3xl">Eleva</div>
-          <p className="mt-3 max-w-md text-lg text-white/85">{footer.blurb}</p>
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-white/60">
-            {footer.description}
-          </p>
+          <div className="type-heading">Eleva</div>
+          <p className="type-body mt-3 max-w-md text-white/85">{footer.blurb}</p>
+          <p className="type-body mt-3 max-w-md text-white/60">{footer.description}</p>
         </div>
         <div>
-          <div className="text-sm font-semibold tracking-[0.14em] text-white/50 uppercase">
-            Contact
-          </div>
-          <div className="mt-4 space-y-2 text-sm text-white/80">
+          <div className="eyebrow !text-white/50">Contact</div>
+          <div className="type-body mt-4 space-y-2 text-white/80">
             <p>{footer.company}</p>
             <a href="tel:18001217765" className="block hover:text-white">
               {footer.phone}
@@ -470,7 +467,7 @@ export function SiteFooter() {
               {footer.email}
             </a>
           </div>
-          <div className="mt-6 flex flex-wrap gap-3 text-sm text-white/70">
+          <div className="type-body mt-6 flex flex-wrap gap-3 text-white/70">
             <a href="https://wa.me/918007267765">WhatsApp</a>
             <a href="#">Instagram</a>
             <a href="#">LinkedIn</a>
@@ -478,10 +475,8 @@ export function SiteFooter() {
           </div>
         </div>
         <div>
-          <div className="text-sm font-semibold tracking-[0.14em] text-white/50 uppercase">
-            Explore
-          </div>
-          <div className="mt-4 grid gap-2 text-sm text-white/80">
+          <div className="eyebrow !text-white/50">Explore</div>
+          <div className="type-body mt-4 grid gap-2 text-white/80">
             {footer.explore.map((item) => (
               <a key={item} href="#projects" className="hover:text-white">
                 {item}
@@ -489,16 +484,16 @@ export function SiteFooter() {
             ))}
           </div>
         </div>
-      </div>
+      </InViewTextFade>
       <div className="border-t border-white/10">
-        <div className="mx-auto flex w-[min(1180px,calc(100%-2.5rem))] flex-col gap-2 py-5 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
+        <InViewTextFade className="type-body mx-auto flex w-[min(1180px,calc(100%-2.5rem))] flex-col gap-2 py-5 text-white/45 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Eleva Elevators & Escalators Pvt. Ltd.</p>
           <p>
             <a href="#">Privacy Policy</a>
             <span className="mx-2">·</span>
             <a href="#">Terms of Use</a>
           </p>
-        </div>
+        </InViewTextFade>
       </div>
     </footer>
   );

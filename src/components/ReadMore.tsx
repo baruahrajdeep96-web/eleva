@@ -19,7 +19,7 @@ export default function ReadMore({
     <div className="mt-6">
       <button
         type="button"
-        className="border border-white/30 bg-white/5 px-5 py-2.5 text-[11px] font-semibold tracking-[0.16em] text-white uppercase transition-colors hover:border-white/60 hover:bg-white/10"
+        className="read-more-btn border border-white/30 bg-white/5 px-5 py-2.5 text-[11px] font-semibold tracking-[0.16em] text-white uppercase transition-colors hover:border-white/60 hover:bg-white/10"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >

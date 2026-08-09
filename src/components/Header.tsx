@@ -29,7 +29,7 @@ export default function Header() {
       }`}
     >
       <nav className="flex w-full items-center justify-between p-6 lg:px-12">
-        <a href="#top" className="text-2xl font-light tracking-widest text-white uppercase">
+        <a href="#top" className="type-heading font-light tracking-widest text-white uppercase">
           Ele
           <span className="font-bold text-blue-500">va</span>
         </a>

@@ -12,6 +12,9 @@
   --surface: rgba(255, 255, 255, 0.7);
   --font-display: var(--font-syne);
   --font-body: var(--font-manrope);
+  /* Universal type scale used across the site */
+  --fs-heading: 2rem; /* 32px — all headings */
+  --fs-body: 1rem; /* 16px — all body copy */
 }
 
 @theme inline {
@@ -48,6 +51,8 @@
       radial-gradient(800px 480px at 8% 18%, rgba(201, 162, 39, 0.1), transparent 50%),
       linear-gradient(180deg, #f5f7fa 0%, var(--bg) 42%, #e6ecf2 100%);
     font-family: var(--font-body), sans-serif;
+    font-size: var(--fs-body);
+    line-height: 1.7;
   }
 
   ::selection {
@@ -92,22 +97,47 @@
   display: inline-block;
   margin-bottom: 0.85rem;
   color: var(--steel);
-  font-size: 0.78rem;
+  font-size: 0.78rem !important;
   font-weight: 700;
   letter-spacing: 0.16em;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
-.display {
+/* Universal heading / body sizes — unlayered so they win over Tailwind text-* */
+.display,
+.type-heading,
+h1,
+h2,
+h3,
+h4 {
   font-family: var(--font-display), sans-serif;
+  font-size: var(--fs-heading) !important;
   font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.05;
+  line-height: 1.2;
+}
+
+.type-body,
+.muted,
+p,
+li,
+blockquote,
+label,
+input,
+textarea,
+select {
+  font-size: var(--fs-body) !important;
+  line-height: 1.7;
 }
 
 .muted {
   color: var(--ink-soft);
-  line-height: 1.7;
+}
+
+.read-more-btn {
+  font-size: 0.6875rem !important;
+  line-height: 1.2;
 }
 
 .btn {
@@ -119,8 +149,9 @@
   padding: 0.75rem 1.35rem;
   border-radius: 0.85rem;
   border: 1px solid transparent;
-  font-size: 0.95rem;
+  font-size: 0.95rem !important;
   font-weight: 600;
+  line-height: 1.2;
   transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
@@ -283,7 +314,7 @@ html.h-scroll-active body {
   min-width: 2.6rem;
   padding: 1.15rem 0.6rem;
   border-radius: 0.75rem 0 0 0.75rem;
-  font-size: 0.78rem;
+  font-size: 0.78rem !important;
   letter-spacing: 0.1em;
 }
 
@@ -300,6 +331,6 @@ html.h-scroll-active body {
   .float-bar .btn {
     min-width: 2.25rem;
     padding: 0.95rem 0.5rem;
-    font-size: 0.7rem;
+    font-size: 0.7rem !important;
   }
 }

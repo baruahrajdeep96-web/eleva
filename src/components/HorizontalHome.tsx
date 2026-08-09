@@ -17,7 +17,6 @@ import {
   PANEL_BOUNDS,
   PANEL_IDS,
   VIDEO_DURATION,
-  panelIndexFromProgress,
   panelScrollWeights,
 } from "@/data/scrollStory";
 
@@ -26,10 +25,8 @@ const LETTER_DURATION = 0.55;
 const LOGO_HOLD = 0.7;
 const LOGO_FADE_OUT = 0.6;
 
-/** Viewport-heights of scroll per second of video — higher = slower scrub. */
-const VH_PER_SECOND = 55;
-/** How quickly the backdrop eases toward the scroll target. */
-const SMOOTHING = 0.055;
+/** Viewport-heights per second of video — higher = slower scrub, same sync. */
+const VH_PER_SECOND = 48;
 
 const PANEL_RENDERERS = [
   HeroPanel,
@@ -40,17 +37,40 @@ const PANEL_RENDERERS = [
   ContactPanel,
 ] as const;
 
+/** Continuously map video time → panel track position; blend near explosion beats. */
+function panelFloatFromTime(time: number) {
+  const t = ((time % VIDEO_DURATION) + VIDEO_DURATION) % VIDEO_DURATION;
+  const last = PANEL_IDS.length - 1;
+
+  for (let i = 0; i < last; i += 1) {
+    const start = PANEL_BOUNDS[i];
+    const end = PANEL_BOUNDS[i + 1];
+    if (t < end) {
+      const local = (t - start) / Math.max(end - start, 0.001);
+      // Hold the chapter centered, then slide during the explosion at the segment end.
+      if (local > 0.72) return i + (local - 0.72) / 0.28;
+      return i;
+    }
+  }
+
+  return last;
+}
+
+function readStoryProgress(story: HTMLDivElement) {
+  const rect = story.getBoundingClientRect();
+  const max = Math.max(rect.height - window.innerHeight, 1);
+  const scrolled = Math.min(Math.max(-rect.top, 0), max);
+  return scrolled / max;
+}
+
 export default function HorizontalHome() {
   const reduceMotion = useReducedMotion();
   const letters = hero.brand.split("");
   const videoRef = useRef<HTMLVideoElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const storyRef = useRef<HTMLDivElement>(null);
-  const targetTime = useRef(0);
-  const smoothTime = useRef(0);
-  const storyProgress = useRef(0);
-  const smoothPanel = useRef(0);
   const lastPanel = useRef(0);
+  const seeking = useRef(false);
 
   const [src, setSrc] = useState<string | undefined>(undefined);
   const [logoOut, setLogoOut] = useState(false);
@@ -59,7 +79,6 @@ export default function HorizontalHome() {
 
   const weights = useMemo(() => panelScrollWeights(), []);
   const totalWeight = useMemo(() => weights.reduce((a, b) => a + b, 0), [weights]);
-  // One full video pass mapped across the story; if the page is longer, time loops.
   const storyVh = Math.max(totalWeight * 18, VIDEO_DURATION * VH_PER_SECOND);
 
   const snapOffsets = useMemo(() => {
@@ -102,30 +121,7 @@ export default function HorizontalHome() {
     return () => document.documentElement.classList.remove("h-scroll-active");
   }, []);
 
-  useEffect(() => {
-    const onScroll = () => {
-      if (!storyRef.current) return;
-      const rect = storyRef.current.getBoundingClientRect();
-      const max = Math.max(rect.height - window.innerHeight, 1);
-      const scrolled = Math.min(Math.max(-rect.top, 0), max);
-      const progress = scrolled / max;
-      storyProgress.current = progress;
-
-      // One video pass across the story; if scroll outlasts the clip, loop it.
-      const rawTime = progress * VIDEO_DURATION;
-      targetTime.current = ((rawTime % VIDEO_DURATION) + VIDEO_DURATION) % VIDEO_DURATION;
-    };
-
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
-  // Ease video + panels toward the scroll target every frame.
+  // Single rAF clock: scroll position → video time + panel X from the same value.
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -133,33 +129,47 @@ export default function HorizontalHome() {
     video.pause();
     let frame = 0;
 
+    const onSeeked = () => {
+      seeking.current = false;
+    };
+    video.addEventListener("seeked", onSeeked);
+
     const tick = () => {
-      const ease = reduceMotion ? 1 : SMOOTHING;
-
-      // Ease video time; take the shortest path across the loop seam.
-      let delta = targetTime.current - smoothTime.current;
-      if (delta > VIDEO_DURATION / 2) delta -= VIDEO_DURATION;
-      if (delta < -VIDEO_DURATION / 2) delta += VIDEO_DURATION;
-      smoothTime.current =
-        (((smoothTime.current + delta * ease) % VIDEO_DURATION) + VIDEO_DURATION) %
-        VIDEO_DURATION;
-
-      if (scrollReady && video.readyState >= 1) {
-        if (Math.abs(video.currentTime - smoothTime.current) > 0.018) {
-          try {
-            video.currentTime = smoothTime.current;
-          } catch {
-            /* seeking while metadata loads */
-          }
-        }
+      const story = storyRef.current;
+      if (!story) {
+        frame = requestAnimationFrame(tick);
+        return;
       }
 
-      // Center the active chapter in the viewport (not a linear slide that lags behind).
-      const panel = panelIndexFromProgress(storyProgress.current);
-      smoothPanel.current += (panel - smoothPanel.current) * (reduceMotion ? 1 : 0.1);
+      const progress = readStoryProgress(story);
+      const time =
+        (((progress * VIDEO_DURATION) % VIDEO_DURATION) + VIDEO_DURATION) % VIDEO_DURATION;
+      const panelFloat = panelFloatFromTime(time);
+      const panel = Math.min(
+        PANEL_IDS.length - 1,
+        Math.max(0, Math.round(panelFloat)),
+      );
+
+      // Drive the track from the same clock as the video — no second easing lane.
       if (trackRef.current) {
-        const x = -(smoothPanel.current * 100);
-        trackRef.current.style.transform = `translate3d(${x}vw, 0, 0)`;
+        trackRef.current.style.transform = `translate3d(${-panelFloat * 100}vw, 0, 0)`;
+      }
+
+      if (scrollReady && video.readyState >= 2 && !seeking.current) {
+        const drift = Math.abs(video.currentTime - time);
+        // ~1 frame at 30fps — keeps seeks sparse enough to stay smooth.
+        if (drift > 1 / 30) {
+          seeking.current = true;
+          try {
+            if ("fastSeek" in video && typeof video.fastSeek === "function") {
+              video.fastSeek(time);
+            } else {
+              video.currentTime = time;
+            }
+          } catch {
+            seeking.current = false;
+          }
+        }
       }
 
       if (panel !== lastPanel.current) {
@@ -171,27 +181,10 @@ export default function HorizontalHome() {
     };
 
     frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [scrollReady, reduceMotion]);
-
-  useEffect(() => {
-    const onWheel = (event: WheelEvent) => {
-      if (!scrollReady || !storyRef.current) return;
-      const rect = storyRef.current.getBoundingClientRect();
-      const inStory = rect.top <= 0 && rect.bottom >= window.innerHeight;
-      if (!inStory) return;
-
-      const delta =
-        Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-      if (delta === 0) return;
-
-      // Dampen wheel so the explosion sequence reads slowly.
-      event.preventDefault();
-      window.scrollBy({ top: delta * 0.45, left: 0, behavior: "auto" });
+    return () => {
+      cancelAnimationFrame(frame);
+      video.removeEventListener("seeked", onSeeked);
     };
-
-    window.addEventListener("wheel", onWheel, { passive: false });
-    return () => window.removeEventListener("wheel", onWheel);
   }, [scrollReady]);
 
   useEffect(() => {
@@ -234,20 +227,20 @@ export default function HorizontalHome() {
             aria-hidden="true"
             fill
             priority
-            className="object-cover opacity-30"
+            className="object-cover opacity-25"
             sizes="100vw"
           />
           <video
             ref={videoRef}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover will-change-[opacity]"
             src={src}
             muted
             playsInline
             preload="auto"
             aria-label="Eleva elevator systems — scroll through each transformation"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-slate-950/25" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(2,6,12,0.55)_100%)]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/45 to-slate-950/20" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_42%,rgba(2,6,12,0.5)_100%)]" />
         </div>
 
         {!scrollReady ? (

@@ -9,21 +9,17 @@ export default function Hero() {
       id="top"
       className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-slate-950 px-6 pt-28 pb-28 font-sans md:pt-32"
     >
-      {/* Full-bleed video with brand reveal */}
       <HeroIntro />
 
-      {/* Main Hero Content */}
       <div className="hero-content relative z-10 mx-auto max-w-5xl text-center">
-        <span className="mb-6 block text-[17px] font-semibold tracking-[0.25em] text-blue-500 uppercase md:text-[19px]">
-          {hero.tagline}
-        </span>
+        <span className="eyebrow mb-6 block !text-blue-500">{hero.tagline}</span>
 
-        <h1 className="mb-[100px] leading-snug text-white">
-          <span className="mb-[4px] block text-[36px] font-bold">{titleLead}</span>
-          <span className="block text-[25px] font-normal">{titleAccent}</span>
+        <h1 className="type-heading mb-[100px] text-white">
+          <span className="mb-[4px] block">{titleLead}</span>
+          <span className="block font-normal">{titleAccent}</span>
         </h1>
 
-        <p className="mx-auto mb-8 max-w-4xl text-[14px] leading-relaxed font-light text-gray-300 md:text-[16px]">
+        <p className="type-body mx-auto mb-8 max-w-4xl font-light text-gray-300">
           {hero.descriptionLines.map((line) => (
             <span key={line} className="block">
               {line}
